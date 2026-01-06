@@ -4,10 +4,8 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
-import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 
 public class LoginLogoutTestNg {
 
@@ -15,57 +13,75 @@ public class LoginLogoutTestNg {
     public void loginTest(){
         Browser browser = null;
         Page page = null;
+
         try {
-            // useslowmo = to capture Element after 1 second if playwright moves fast
-            browser = Playwright.create().chromium().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(1000));
+            /**
+             * Step 1: Launch Browser
+             * ----------------------
+             * - Using Chromium browser
+             * - headless(false) → visible browser window
+             * - slowMo(1000) → slows actions for observation (1 second)
+             */
+            browser = Playwright.create()
+                    .chromium()
+                    .launch(new BrowserType.LaunchOptions()
+                            .setHeadless(false)
+                            .setSlowMo(1000));
+
+            /**
+             * Step 2: Create a new page
+             */
             page = browser.newPage();
+
+            /**
+             * Step 3: Navigate to Login Page
+             */
             page.navigate("https://freelance-learn-automation.vercel.app/login");
 
-            // Playwright Buildin Assertion
-//            PlaywrightAssertions.assertThat(page).hasTitle("Learn Automation Courses");
-
-            // TestNG Assertion
+            /**
+             * Step 4: Validate Page Title
+             * ----------------------------
+             * - Using TestNG Assertion
+             * - Ensure the page title contains "Learn Automation Courses"
+             */
             Assert.assertTrue(page.title().contains("Learn Automation Courses"));
 
-            // *********** how to get locators with Different ways ****************
+            /**
+             * Step 5: Interact with Web Elements
+             * ----------------------------------
+             * Multiple ways to locate elements in Playwright:
+             */
 
-            // Interactions with Web Elements
-
-            // get by ID
-            //page.locator("#email1").fill("haseebahmed@gmail.com");
-
-            // get by xpath
-            //page.locator("xpath=//input[@id='email1']").fill("haseebahmed@gmail.com");
-
-            // get by CSS Selector
-            //page.locator("css=#email1").fill("haseebahmed@gmail.com");
-
-            // get by PlaceHolder
+            // 1️⃣ By Placeholder (Email)
             page.getByPlaceholder("Enter Email").fill("admin@email.com");
 
-            // get by PlaceHolder like Password
+            // 2️⃣ By Placeholder (Password)
             page.getByPlaceholder("Enter Password").fill("admin@123");
 
-            // get by Text
+            // 3️⃣ By XPath (Login button)
             page.locator("xpath=//button[@type='submit']").click();
 
-            // get by alt
+            // 4️⃣ By Alt Text
             page.getByAltText("menu");
 
-            // get by text
+            // 5️⃣ By Text
             page.getByText("Sign Out");
 
-            // verify the url when logout
-            //PlaywrightAssertions.assertThat(page).hasURL("https://freelance-learn-automation.vercel.app/login");
-
+            /**
+             * Step 6: Verify URL after Logout
+             */
             Assert.assertTrue(page.url().contains("https://freelance-learn-automation.vercel.app/login"));
 
-
-            // for wait
+            /**
+             * Step 7: Wait for demonstration / page settling
+             */
             page.waitForTimeout(3000);
-        }
-        // Always Execute
-        finally {
+
+        } finally {
+            /**
+             * Step 8: Close Browser and Page
+             * Always executed to ensure cleanup
+             */
             page.close();
             browser.close();
         }

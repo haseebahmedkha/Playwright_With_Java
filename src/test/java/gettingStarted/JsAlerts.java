@@ -1,20 +1,49 @@
 package gettingStarted;
 
+// Importing Playwright browser classes
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+
+// Importing TestNG assertion for validation
 import org.testng.Assert;
 
 public class JsAlerts {
 
     public static void main(String[] args){
 
-        Browser browser = Playwright.create().chromium().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(1000));
+        /**
+         * Step 1: Launch Browser
+         * ---------------------
+         * - Using Chromium browser
+         * - headless(false) → visible browser execution
+         * - slowMo(1000) → slows execution for better observation
+         */
+        Browser browser = Playwright.create()
+                .chromium()
+                .launch(new BrowserType.LaunchOptions()
+                        .setHeadless(false)
+                        .setSlowMo(1000));
+
+        /**
+         * Step 2: Create new page instance
+         */
         Page page = browser.newPage();
+
+        /**
+         * Step 3: Navigate to JavaScript Alerts demo page
+         */
         page.navigate("https://the-internet.herokuapp.com/javascript_alerts");
 
-//        // for Alert Box
+        /**
+         * ==============================
+         * Handling JavaScript Alert Box
+         * ==============================
+         * - Listens for alert dialog
+         * - Validates alert message
+         * - Accepts the alert
+         */
 //        page.onDialog(dialog -> {
 //            String actualResult = dialog.message();
 //            Assert.assertTrue(actualResult.contains("I am a JS Alert"));
@@ -22,34 +51,50 @@ public class JsAlerts {
 //        });
 //        page.locator("xpath=//button[@onclick='jsAlert()']").click();
 
-
-//        // for Alert Confirm
+        /**
+         * =================================
+         * Handling JavaScript Confirm Alert
+         * =================================
+         * - Captures confirmation dialog
+         * - Validates alert message
+         * - Accepts or dismisses alert
+         */
 //        page.onDialog(dialog -> {
 //            String actualResult = dialog.message();
 //            Assert.assertTrue(actualResult.contains("I am a JS Confirm"));
-//            // for ok
+//            // Accept (OK button)
 //            dialog.accept();
-//            // for cancel
-//            //dialog.dismiss();
+//            // Dismiss (Cancel button)
+//            // dialog.dismiss();
 //        });
 //        page.locator("xpath=//button[@onclick='jsConfirm()']").click();
 
-        // for Alert Prompt
+        /**
+         * ===============================
+         * Handling JavaScript Prompt Alert
+         * ===============================
+         * - Captures prompt dialog
+         * - Validates alert message
+         * - Sends input text to prompt
+         * - Accepts or dismisses alert
+         */
         page.onDialog(dialog -> {
             String actualResult = dialog.message();
             Assert.assertTrue(actualResult.contains("I am a JS prompt"));
-            // for ok
+            // Accept prompt with input value
             dialog.accept("haseeb ahmed");
-            // for cancel
-            //dialog.dismiss();
+            // Dismiss prompt
+            // dialog.dismiss();
         });
+
+        // Trigger JS Prompt alert
         page.locator("//button[@onclick='jsPrompt()']").click();
 
-        // For Closing Browser
+        /**
+         * Step 4: Close browser resources
+         */
         page.close();
         browser.close();
-
-
 
     }
 }
